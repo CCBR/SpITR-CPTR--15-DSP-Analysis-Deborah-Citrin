@@ -9,8 +9,8 @@ editor: visual
 
 params:
   dsp.analysis.folder : "/Users/cauleyes/CPTR/DSP_Analysis/"
-  data.folder: "/Users/cauleyes/CPTR/Deborah_Citrin/data/"
-  results.folder: "/Users/cauleyes/CPTR/Deborah_Citrin/results/"
+  data.folder: "/Users/cauleyes/CPTR/SpITR-15_Deb_Citrin/data/"
+  results.folder: "/Users/cauleyes/CPTR/SpITR-15_Deb_Citrin/results/"
   run.folder: "qc_report/"
   dataset.name: "citrin_dsp_analysis"
 ---
@@ -123,23 +123,6 @@ print(sankey.output$sankey.plot)
 #| warning: false
 
 print(sankey.output$AOI.bar.plot)
-```
-
-@fig-upsetr shows the size of annotation groups
-
-```{r UpsetR Plot, fig.width=12, fig.height=8}
-#| label: fig-upsetr
-#| fig-cap: "UpSetR Plot"
-#| warning: false
-
-upsetr.plot <- upsetr_plot(object = init.object, 
-                           annotation.groups = c("sex", 
-                                                 "region", 
-                                                 "time"))
-
-print(upsetr.plot)
-
-
 ```
 
 ## QC and Filtering
@@ -393,7 +376,7 @@ print(paste0(nrow(genes.filtered.out), " genes were filtered out of the GeoMxSet
 
 ```{r Write QC output}
 
-write.qc.file <- TRUE
+write.qc.file <- FALSE
 
 if(write.qc.file == TRUE){
   
@@ -417,7 +400,8 @@ if(write.qc.file == TRUE){
   writeData(qc.info.output, sheet = "Gene Detection Rate", gene.detection.summary)
   
   # Save the QC output file
-  saveWorkbook(qc.info.output, paste0(params$results.folder, params$run.folder, "QC_info.xlsx"), overwrite = TRUE)
+  saveWorkbook(qc.info.output, paste0(params$results.folder, 
+                                      "QC_info.xlsx"), overwrite = TRUE)
   
 }
 
@@ -483,7 +467,7 @@ dimnames(quantile.normalization.counts) = dimnames(object.gene.filtered@assayDat
 quantile.normalization.counts <- as.data.frame(quantile.normalization.counts)
     
 
-export.norm.object <- TRUE
+export.norm.object <- FALSE
 if(export.norm.object == TRUE){
   
   object <- q3.normalization.output$object
